@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ report.topic }} — Report</title>
+<style>
+  :root {
+    --bg: #1a1d1f; --panel: #232629; --accent: #c6f135;
+    --text: #e8e8e6; --muted: #8a8f93; --border: #33373a;
+  }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; }
+  .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+  a.back { color: var(--accent); text-decoration: none; font-size: 14px; }
+  .report-box {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 30px; margin-top: 20px; line-height: 1.7; font-size: 15px;
+  }
+  .report-box h1 { font-size: 22px; }
+  .report-box h2 { font-size: 17px; color: var(--accent); }
+  .report-box a { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="/">← Back to dashboard</a>
+  <div class="report-box">
+    {{ report_html | safe }}
+  </div>
+  <div class="meta">
+    Generated {{ report.created_at }} · {{ report.input_tokens }} in / {{ report.output_tokens }} out tokens ·
+    ${{ report.estimated_cost_usd }} estimated cost ·
+    <a class="back" href="/report/{{ report.id }}/download">Download .md</a>
+  </div>
+</div>
+</body>
+</html>

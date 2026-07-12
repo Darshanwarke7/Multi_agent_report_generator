@@ -1,0 +1,5 @@
+groq>=0.11.0
+ddgs>=8.0.0
+flask>=3.0.0
+python-dotenv>=1.0.0
+markdown2>=2.4.0

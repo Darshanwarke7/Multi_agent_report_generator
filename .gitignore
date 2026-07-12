@@ -1,0 +1,6 @@
+.env
+history.db
+reports/*.md
+__pycache__/
+*.pyc
+.venv/
